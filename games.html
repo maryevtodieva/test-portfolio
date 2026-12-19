@@ -1,39 +1,25 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Игры — Мария Евтодиева</title>
-    <style>
-        /* Базовый сброс и переменные */
-        :root {
-            --navy-dark: #1a2b4c;
-            --navy-darker: #121e36;
-            --navy-light: #2b4372;
-            --accent: #3b82f6;
-            --bg-page: #f4f6fa;
-            --surface: #ffffff;
-            --text-main: #1f2937;
-            --text-muted: #6b7280;
-            --border-subtle: #e5e7eb;
-            --radius: 16px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Игры — Мария Евтодиева</title>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
+    body {
+      font-family: "Courier New", monospace;
+      background-color: #f2f2f2;
+      color: #000;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
     /* HEADER */
     header {
@@ -46,308 +32,250 @@
       background-color: #e8e8e8;
     }
 
+    .logo {
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: lowercase;
+      color: #000;
+      text-decoration: none;
+    }
 
-        .brand {
-            font-size: 1.35rem;
-            font-weight: 700;
-            letter-spacing: 0.01em;
-            color: #ffffff;
-            text-decoration: none;
-        }
+    nav {
+      display: flex;
+      gap: 32px;
+    }
 
-        nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
+    nav a {
+      color: #000;
+      text-decoration: none;
+      font-size: 14px;
+      transition: opacity 0.2s ease;
+    }
 
-        nav a {
-            display: inline-block;
-            color: rgba(255, 255, 255, 0.85);
-            text-decoration: none;
-            font-size: 0.95rem;
-            font-weight: 500;
-            padding: 0.5rem 1rem;
-            border-radius: 8px;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
+    nav a:hover {
+      opacity: 0.5;
+    }
 
-        nav a:hover {
-            background-color: rgba(255, 255, 255, 0.12);
-            color: #ffffff;
-        }
+    nav a.active {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
 
-        nav a.active {
-            background-color: var(--navy-light);
-            color: #ffffff;
-            font-weight: 600;
-        }
+    /* GAMES SECTION */
+    main {
+      flex: 1;
+    }
 
-        /* Основной контент */
-        main {
-            flex: 1;
-            width: 100%;
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 3rem 1.5rem 4rem;
-        }
+    .games {
+      padding: 40px;
+    }
 
-        .section-header {
-            margin-bottom: 2.25rem;
-        }
+    .games-header {
+      margin-bottom: 30px;
+    }
 
-        .section-header h1 {
-            font-size: clamp(1.85rem, 3vw, 2.5rem);
-            font-weight: 800;
-            color: var(--navy-dark);
-            letter-spacing: -0.02em;
-            margin-bottom: 0.5rem;
-        }
+    .games h1 {
+      font-size: 24px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
 
-        .section-header p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-        }
+    .games-subtitle {
+      font-size: 16px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
 
-        /* Адаптивная плитка (CSS Grid) */
-        .games-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.75rem;
-        }
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
 
-        @media (max-width: 900px) {
-            .games-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
+    .game-card {
+      border: 1px solid #bdbdbd;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+    }
 
-        @media (max-width: 600px) {
-            .header-container {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+    .game-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 24px;
+    }
 
-            nav ul {
-                width: 100%;
-                justify-content: flex-start;
-                flex-wrap: wrap;
-            }
+    .game-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
 
-            .games-grid {
-                grid-template-columns: 1fr;
-            }
-        }
+    .game-card h2 {
+      font-size: 20px;
+      font-weight: 400;
+      margin-bottom: 16px;
+    }
 
-        /* Карточка игры */
-        .game-card {
-            background-color: var(--surface);
-            border-radius: var(--radius);
-            overflow: hidden;
-            border: 1px solid var(--border-subtle);
-            box-shadow: 0 6px 20px rgba(26, 43, 76, 0.06);
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
+    .game-card p {
+      font-size: 14px;
+      line-height: 1.6;
+    }
 
-        .game-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 36px rgba(26, 43, 76, 0.14);
-            border-color: rgba(26, 43, 76, 0.2);
-        }
+    .game-link {
+      color: #000;
+      text-decoration: none;
+      margin-top: auto;
+      padding-top: 24px;
+      font-size: 14px;
+      width: fit-content;
+      transition: opacity 0.2s ease;
+    }
 
-        /* Визуальный блок-заглушка (превью) */
-        .game-preview {
-            height: 190px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 0.65rem;
-            color: #ffffff;
-            position: relative;
-            overflow: hidden;
-        }
+    .game-link:hover {
+      opacity: 0.5;
+    }
 
-        .preview-knight {
-            background: linear-gradient(135deg, #1a2b4c 0%, #2d4a7c 55%, #b58863 100%);
-        }
+    .game-link.disabled {
+      color: #777;
+      cursor: default;
+    }
 
-        .preview-game2 {
-            background: linear-gradient(135deg, #334155 0%, #475569 50%, #64748b 100%);
-        }
+    .game-link.disabled:hover {
+      opacity: 1;
+    }
 
-        .preview-game3 {
-            background: linear-gradient(135deg, #1e293b 0%, #3b4f6b 50%, #526b8f 100%);
-        }
+    /* FOOTER */
+    .contacts-footer {
+      padding: 20px 40px;
+      margin-top: 40px;
+      background-color: #e8e8e8;
+      border-top: 1px solid #bdbdbd;
+      font-size: 12px;
+    }
 
-        .preview-icon {
-            font-size: 3.5rem;
-            line-height: 1;
-            filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
-            transition: transform 0.25s ease;
-        }
+    /* TABLET */
+    @media (max-width: 900px) {
+      .games-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
-        .game-card:hover .preview-icon {
-            transform: scale(1.1);
-        }
+    /* MOBILE */
+    @media (max-width: 600px) {
+      header {
+        padding: 0 20px;
+      }
 
-        .preview-label {
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            background: rgba(0, 0, 0, 0.22);
-            padding: 0.25rem 0.75rem;
-            border-radius: 999px;
-            backdrop-filter: blur(4px);
-        }
+      .logo {
+        font-size: 13px;
+      }
 
-        /* Контент карточки */
-        .game-body {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            gap: 0.65rem;
-        }
+      nav {
+        gap: 14px;
+      }
 
-        .game-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--navy-dark);
-        }
+      nav a {
+        font-size: 12px;
+      }
 
-        .game-desc {
-            font-size: 0.94rem;
-            color: var(--text-muted);
-            flex: 1;
-        }
+      .games {
+        padding: 40px 20px;
+      }
 
-        /* Кнопки перехода */
-        .game-btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            margin-top: 0.75rem;
-            padding: 0.7rem 1.2rem;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: background-color 0.2s ease, transform 0.15s ease;
-            cursor: pointer;
-            border: none;
-        }
+      .games h1 {
+        font-size: 20px;
+      }
 
-        .btn-primary {
-            background-color: var(--navy-dark);
-            color: #ffffff;
-        }
+      .games-subtitle {
+        font-size: 14px;
+      }
 
-        .btn-primary:hover {
-            background-color: var(--navy-light);
-        }
+      .games-grid {
+        grid-template-columns: 1fr;
+      }
 
-        .btn-disabled {
-            background-color: #e5e7eb;
-            color: #6b7280;
-            cursor: default;
-        }
+      .game-card {
+        min-height: 240px;
+        padding: 20px;
+      }
 
-        /* Подвал */
-        footer {
-            background-color: #ffffff;
-            border-top: 1px solid var(--border-subtle);
-            text-align: center;
-            padding: 1.25rem 1.5rem;
-            font-size: 0.88rem;
-            color: var(--text-muted);
-        }
-    </style>
+      .contacts-footer {
+        padding: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Шапка сайта -->
-    <header>
-    <div class="logo">мария евтодиева</div>
+  <!-- HEADER -->
+  <header>
+    <a class="logo" href="index.html">мария евтодиева</a>
 
     <nav>
-      <a href="#about">обо мне</a>
-      <a href="games.html">игры</a>
-      <a href="#contacts">контакты</a>
+      <a href="index.html#about">обо мне</a>
+      <a href="games.html" class="active">игры</a>
+      <a href="index.html#contacts">контакты</a>
     </nav>
   </header>
-    <!-- Основной контент -->
-    <main>
-        <div class="section-header">
-            <h1>Игры</h1>
-            <p>Подборка интерактивных проектов и головоломок</p>
-        </div>
 
-        <section class="games-grid" aria-label="Список игр">
+  <!-- MAIN -->
+  <main>
+    <section class="games">
+      <div class="games-header">
+        <h1>игры</h1>
+        <p class="games-subtitle">подборка интерактивных проектов и головоломок.</p>
+      </div>
 
-            <!-- Карточка 1: Knight game -->
-            <article class="game-card">
-                <div class="game-preview preview-knight" aria-hidden="true">
-                    <span class="preview-icon">♞</span>
-                    <span class="preview-label">Knight game</span>
-                </div>
-                <div class="game-body">
-                    <h2 class="game-title">Knight game</h2>
-                    <p class="game-desc">
-                        Классическая головоломка «Маршрут коня». Попробуйте обойти все 64 клетки шахматной доски, не наступая на них повторно.
-                    </p>
-                    <a href="game.html" class="game-btn btn-primary">
-                        Играть &rarr;
-                    </a>
-                </div>
-            </article>
+      <div class="games-grid" aria-label="Список игр">
+        <!-- Карточка 1: Knight game -->
+        <article class="game-card">
+          <div class="game-meta">
+            <span>01 / puzzle</span>
+            <span class="game-icon" aria-hidden="true">♞</span>
+          </div>
+          <h2>Knight game</h2>
+          <p>
+            Классическая головоломка «Маршрут коня». Попробуйте обойти все 64 клетки шахматной доски, не наступая на них повторно.
+          </p>
+          <a href="game.html" class="game-link">играть ↗</a>
+        </article>
 
-            <!-- Карточка 2: Game 2 -->
-            <article class="game-card">
-                <div class="game-preview preview-game2" aria-hidden="true">
-                    <span class="preview-icon">🎮</span>
-                    <span class="preview-label">Game 2</span>
-                </div>
-                <div class="game-body">
-                    <h2 class="game-title">Game 2</h2>
-                    <p class="game-desc">
-                        Место для следующего игрового проекта. Скоро здесь появится новая мини-игра.
-                    </p>
-                    <span class="game-btn btn-disabled" aria-disabled="true">
-                        Скоро будет
-                    </span>
-                </div>
-            </article>
+        <!-- Карточка 2: Game 2 -->
+        <article class="game-card">
+          <div class="game-meta">
+            <span>02 / soon</span>
+            <span class="game-icon" aria-hidden="true">○</span>
+          </div>
+          <h2>Game 2</h2>
+          <p>
+            Место для следующего игрового проекта. Скоро здесь появится новая мини-игра.
+          </p>
+          <span class="game-link disabled" aria-disabled="true">скоро будет</span>
+        </article>
 
-            <!-- Карточка 3: Game 3 -->
-            <article class="game-card">
-                <div class="game-preview preview-game3" aria-hidden="true">
-                    <span class="preview-icon">🧩</span>
-                    <span class="preview-label">Game 3</span>
-                </div>
-                <div class="game-body">
-                    <h2 class="game-title">Game 3</h2>
-                    <p class="game-desc">
-                        Место для третьего игрового проекта. Раздел находится в разработке.
-                    </p>
-                    <span class="game-btn btn-disabled" aria-disabled="true">
-                        Скоро будет
-                    </span>
-                </div>
-            </article>
+        <!-- Карточка 3: Game 3 -->
+        <article class="game-card">
+          <div class="game-meta">
+            <span>03 / soon</span>
+            <span class="game-icon" aria-hidden="true">□</span>
+          </div>
+          <h2>Game 3</h2>
+          <p>
+            Место для третьего игрового проекта. Раздел находится в разработке.
+          </p>
+          <span class="game-link disabled" aria-disabled="true">скоро будет</span>
+        </article>
+      </div>
+    </section>
+  </main>
 
-        </section>
-    </main>
-
-    <!-- Подвал -->
-    <footer>
-        &copy; 2026 Мария Евтодиева. Портфолио.
-    </footer>
+  <!-- FOOTER -->
+  <footer class="contacts-footer">
+    © 2026 мария евтодиева
+  </footer>
 
 </body>
 </html>
