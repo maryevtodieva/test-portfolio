@@ -10,3 +10,10 @@
     console.log('hit');   // видно в консоли (F12 → Console)
   });
 </script>
+const scoreEl = document.getElementById('score');
+let score = 0;            // состояние
+
+target.addEventListener('click', () => {
+  score = score + 1;               // 1) меняем данные
+  scoreEl.textContent = score;     // 2) показываем на экране
+});
