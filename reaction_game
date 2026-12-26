@@ -1,0 +1,12 @@
+<div id="field">
+  <button id="target">★</button>
+</div>
+<p>Очки: <span id="score">0</span> · Время: <span id="time">30</span></p>
+
+<script>
+  const target = document.getElementById('target');
+
+  target.addEventListener('click', () => {
+    console.log('hit');   // видно в консоли (F12 → Console)
+  });
+</script>
